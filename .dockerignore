@@ -1,0 +1,22 @@
+# Git & IDEs
+.git
+.gitignore
+.ipynb_checkpoints
+.vscode
+.idea
+
+# Manuscripts & local artifacts
+manuscripts/
+results/
+logs/
+wandb/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Log files
+*.log
+log.txt

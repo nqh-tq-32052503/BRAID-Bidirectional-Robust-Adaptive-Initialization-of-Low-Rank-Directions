@@ -1,0 +1,39 @@
+# Environment configuration (keep .env.example tracked)
+.env
+!.env.example
+
+# Datasets, logs, and local experiment outputs
+data/
+wandb/
+logs/
+results/runs/
+*.log
+
+# Manuscripts (keep local PDFs out of git repository)
+manuscripts/
+
+# Python cache & virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+env/
+
+# Checkpoints & model weights
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+
+# IDEs, notebooks & OS files
+.vscode/
+.idea/
+*.ipynb
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db
+# Talk slides, narration & video (local only)
+slides/

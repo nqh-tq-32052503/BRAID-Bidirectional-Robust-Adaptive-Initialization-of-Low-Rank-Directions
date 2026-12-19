@@ -1,0 +1,30 @@
+services:
+  braid:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: braid:latest
+    container_name: braid_training
+    env_file:
+      - .env
+    environment:
+      - HF_TOKEN=${HF_TOKEN:-}
+      - HUGGING_FACE_HUB_TOKEN=${HF_TOKEN:-}
+    shm_size: "16gb"
+    volumes:
+      - ./results:/app/results
+      - ./wandb:/app/wandb
+      - ./lora:/app/lora
+      - ./utils:/app/utils
+      - ./tools:/app/tools
+      - ./train.py:/app/train.py
+      - ./.env:/app/.env:ro
+      - ~/.cache/huggingface:/root/.cache/huggingface
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    command: ["python", "train.py"]
